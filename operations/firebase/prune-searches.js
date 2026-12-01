@@ -8,7 +8,12 @@
  *   node operations/firebase/prune-searches.js [--dry-run] [--retention-days 360] [--batch-size 500] [--max-batches 200]
  */
 
+const buffer = require('node:buffer')
 const { parseArgs } = require('node:util')
+
+if (!buffer.SlowBuffer) {
+  buffer.SlowBuffer = Buffer
+}
 
 require('dotenv-defaults/config.js')
 

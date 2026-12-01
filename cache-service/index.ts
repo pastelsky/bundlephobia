@@ -1,11 +1,20 @@
 import 'dotenv-defaults/config.js'
 
+import buffer from 'node:buffer'
 import type { AddressInfo } from 'node:net'
 
 import { CACHE_ROUTE } from '@bundlephobia/service-contracts/cache'
 
 import createFastify from 'fastify'
 import firebase from 'firebase-admin'
+
+// Node 26 removed SlowBuffer, which firebase-admin's transitive
+// buffer-equal-constant-time dependency still accesses at require time.
+const bufferModule = buffer as typeof buffer & { SlowBuffer?: typeof Buffer }
+
+if (!bufferModule.SlowBuffer) {
+  bufferModule.SlowBuffer = Buffer
+}
 
 import {
   getExportsSizeMiddleware,

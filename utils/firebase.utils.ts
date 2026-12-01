@@ -1,3 +1,4 @@
+import buffer from 'node:buffer'
 import axios from 'axios'
 import createDebug from 'debug'
 import firebaseSDK from 'firebase-admin'
@@ -5,6 +6,12 @@ import semver from 'semver'
 
 import type { PackageBuildInfoSnapshot } from '@bundlephobia/service-contracts/package'
 import { decodeFirebaseKey, encodeFirebaseKey } from './index'
+
+const bufferModule = buffer as typeof buffer & { SlowBuffer?: typeof Buffer }
+
+if (!bufferModule.SlowBuffer) {
+  bufferModule.SlowBuffer = Buffer
+}
 
 const debug = createDebug('bp:firebase-util')
 
