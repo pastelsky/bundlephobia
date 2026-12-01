@@ -5,7 +5,7 @@ import type { AddressInfo } from 'node:net'
 import { CACHE_ROUTE } from '@bundlephobia/service-contracts/cache'
 
 import createFastify from 'fastify'
-import firebase from 'firebase'
+import firebase from 'firebase-admin'
 
 import {
   getExportsSizeMiddleware,
@@ -18,13 +18,10 @@ import {
 
 const fastify = createFastify()
 
-const firebaseConfig = {
-  apiKey: process.env.FIREBASE_API_KEY,
-  authDomain: process.env.FIREBASE_AUTH_DOMAIN,
+firebase.initializeApp({
+  credential: firebase.credential.applicationDefault(),
   databaseURL: process.env.FIREBASE_DATABASE_URL,
-}
-
-firebase.initializeApp(firebaseConfig)
+})
 
 fastify.get(CACHE_ROUTE.package, getPackageSizeMiddleware)
 

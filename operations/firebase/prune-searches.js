@@ -12,9 +12,7 @@ const { parseArgs } = require('node:util')
 
 require('dotenv-defaults/config.js')
 
-const firebase = require('firebase/app')
-
-require('firebase/database')
+const firebase = require('firebase-admin')
 
 const DEFAULT_RETENTION_DAYS = 360
 
@@ -67,8 +65,7 @@ function initFirebase() {
 
   if (!firebase.apps.length) {
     firebase.initializeApp({
-      apiKey: process.env.FIREBASE_API_KEY,
-      authDomain: process.env.FIREBASE_AUTH_DOMAIN,
+      credential: firebase.credential.applicationDefault(),
       databaseURL,
     })
   }

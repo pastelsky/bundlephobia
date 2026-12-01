@@ -10,7 +10,7 @@
     "dotenv": "^8.6.0",
     "dotenv-defaults": "^2.0.2",
     "fastify": "^4.25.2",
-    "firebase": "^8.10.1",
+    "firebase-admin": "^12.6.0",
     "lru-cache": "^11.5.3",
     "semver": "^7.6.3"
   },

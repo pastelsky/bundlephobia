@@ -2801,7 +2801,7 @@ __metadata:
     dotenv-defaults: "npm:^2.0.2"
     fastify: "npm:^5.12.8"
     now-logs: "npm:^0.0.7"
-    package-build-stats: "npm:9.6.1"
+    package-build-stats: "npm:9.6.2"
     safe-stable-stringify: "npm:^2.5.0"
     truncate: "npm:^3.0.0"
     zod: "npm:^4.6.7"
@@ -7431,9 +7431,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"package-build-stats@npm:9.6.1":
-  version: 9.6.1
-  resolution: "package-build-stats@npm:9.6.1"
+"package-build-stats@npm:9.6.2":
+  version: 9.6.2
+  resolution: "package-build-stats@npm:9.6.2"
   dependencies:
     "@babel/core": "npm:^7.28.5"
     "@rspack/core": "npm:^2.3.1"
@@ -7473,7 +7473,7 @@ __metadata:
     yargs: "npm:^18.0.0"
   bin:
     package-stats: bin/cli.js
-  checksum: d707cbcc03a8ad48470538038ea3691756431eb59b9b7e16b7661c2c4d3104b6df58a016e98369944b479e24acfdc4eae0f0b4eaf2c59faaac8c0c80a4822476
+  checksum: 95dcf84e017008d107cfe55d503981451776f948bf86a0df0a1c5017baf399a8f004cb736eac08bc6d814669897027ba7658576e713b0450a0a53f790e31915c
   languageName: node
   linkType: hard
 

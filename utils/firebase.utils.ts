@@ -1,7 +1,6 @@
 import axios from 'axios'
 import createDebug from 'debug'
-import firebaseSDK from 'firebase/app'
-import 'firebase/database'
+import firebaseSDK from 'firebase-admin'
 import semver from 'semver'
 
 import type { PackageBuildInfoSnapshot } from '@bundlephobia/service-contracts/package'
@@ -13,8 +12,7 @@ const FIREBASE_READ_KEY = process.env.FIREBASE_READ_KEY || 'modules-v3'
 
 if (process.env.FIREBASE_DATABASE_URL && !firebaseSDK.apps.length) {
   firebaseSDK.initializeApp({
-    apiKey: process.env.FIREBASE_API_KEY,
-    authDomain: process.env.FIREBASE_AUTH_DOMAIN,
+    credential: firebaseSDK.credential.applicationDefault(),
     databaseURL: process.env.FIREBASE_DATABASE_URL,
   })
 }
