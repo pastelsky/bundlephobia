@@ -1,5 +1,5 @@
 import createDebug from 'debug'
-import firebase from 'firebase'
+import firebase from 'firebase-admin'
 import { LRUCache } from 'lru-cache'
 
 import {
@@ -54,6 +54,27 @@ export function createCacheRepository(
     return pending
   }
 
+  let cachedAccessToken: { token: string; expiresAt: number } | null = null
+
+  async function getAccessToken(): Promise<string | null> {
+    if (cachedAccessToken && Date.now() < cachedAccessToken.expiresAt) {
+      return cachedAccessToken.token
+    }
+
+    const credential = firebase.app().options.credential
+
+    if (!credential) return null
+
+    const tokenInfo = await credential.getAccessToken()
+    const ttlMs = Math.max((tokenInfo.expires_in - 60) * 1000, 30_000)
+    cachedAccessToken = {
+      token: tokenInfo.access_token,
+      expiresAt: Date.now() + ttlMs,
+    }
+
+    return cachedAccessToken.token
+  }
+
   async function fetchShallowVersionKeys(
     root: string,
     name: string,
@@ -61,7 +82,14 @@ export function createCacheRepository(
     const refUrl = packageRef(root, name).toString()
 
     try {
-      const response = await fetch(`${refUrl}.json?shallow=true`)
+      const accessToken = await getAccessToken()
+
+      const response = await fetch(
+        `${refUrl}.json?shallow=true`,
+        accessToken
+          ? { headers: { Authorization: `Bearer ${accessToken}` } }
+          : undefined,
+      )
 
       if (!response.ok) return null
 
