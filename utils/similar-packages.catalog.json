@@ -1114,5 +1114,38 @@
       { "tag": "nodes and edges", "weight": 8 }
     ],
     "similar": ["cytoscape", "sigma", "vis-network"]
+  },
+  "vue-toast-notifications": {
+    "name": "Vue Toast Notifications",
+    "tags": [
+      { "tag": "vue toast notifications", "weight": 15 },
+      { "tag": "toast notifications", "weight": 10 },
+      { "tag": "vue notification", "weight": 8 },
+      { "tag": "toast", "weight": 5 }
+    ],
+    "similar": ["vue-sonner", "@kyvg/vue3-notification"],
+    "description": "Show transient, user-facing status messages in Vue 3 applications."
+  },
+  "vue-form-validation": {
+    "name": "Vue Form Validation",
+    "tags": [
+      { "tag": "vue form validation", "weight": 15 },
+      { "tag": "vue forms", "weight": 12 },
+      { "tag": "form validation", "weight": 10 },
+      { "tag": "form state", "weight": 6 }
+    ],
+    "similar": ["vee-validate", "@formisch/vue"],
+    "description": "Manage Vue 3 form state and validate user input in the browser."
+  },
+  "browser-terminal-emulators": {
+    "name": "Browser Terminal Emulators",
+    "tags": [
+      { "tag": "browser terminal emulator", "weight": 15 },
+      { "tag": "terminal emulator", "weight": 13 },
+      { "tag": "web terminal", "weight": 10 },
+      { "tag": "xterm", "weight": 6 }
+    ],
+    "similar": ["@xterm/xterm", "ghostty-web", "@wterm/dom"],
+    "description": "Embed interactive terminal emulation in browser applications."
   }
 }
