@@ -12,9 +12,8 @@ concurrency:
   cancel-in-progress: false
 engine:
   id: copilot
-  model: gpt-6-luna
-  env:
-    COPILOT_PROVIDER_WIRE_API: responses
+  model: claude-haiku-5.5
+  fallback-models: [gpt-6-luna]
   args:
     - --allow-url=github.com
     - --allow-url=api.github.com
@@ -26,7 +25,7 @@ engine:
     - --allow-url=hn.algolia.com
 sandbox:
   agent:
-    version: v0.28.27
+    version: v0.28.31
 timeout-minutes: 30
 max-turns: 80
 network:
