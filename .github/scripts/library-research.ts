@@ -240,6 +240,7 @@ export function carryPending(
   base: Catalog,
   ancestor: Catalog,
   pending: Catalog,
+  conflicts?: string[],
 ): Catalog {
   const result = structuredClone(base)
 
@@ -249,8 +250,13 @@ export function carryPending(
   ])) {
     if (same(ancestor[slug], pending[slug])) continue
 
-    if (!same(base[slug], ancestor[slug]) && !same(base[slug], pending[slug]))
-      fail(`Maintainer resolution needed for ${slug}`)
+    if (!same(base[slug], ancestor[slug]) && !same(base[slug], pending[slug])) {
+      // Approved data on the default branch wins so one stale edit cannot block the weekly run.
+      if (!conflicts) return fail(`Maintainer resolution needed for ${slug}`)
+
+      conflicts.push(slug)
+      continue
+    }
 
     if (pending[slug]) result[slug] = pending[slug]
     else delete result[slug]
@@ -727,6 +733,7 @@ export async function publishResearch({
       : Promise.resolve<CategoryStamps>({}),
   ])
 
+  const conflicts: string[] = []
   let current = base
   let snapshot = base
   let currentStamps = baseStamps
@@ -757,7 +764,7 @@ export async function publishResearch({
         : Promise.resolve<CategoryStamps>({}),
     ])
 
-    current = carryPending(base, ancestor, pending)
+    current = carryPending(base, ancestor, pending, conflicts)
     snapshot = pending
     currentStamps = { ...baseStamps, ...pendingStamps }
   }
@@ -834,7 +841,12 @@ export async function publishResearch({
 
   const rejected = [...new Set([...previouslyRejected, ...prunedRejected])]
   const overview = renderPendingOverview(base, catalog, metrics, rejected)
-  const inner = overview ? `${overview}\n\n${summary}` : summary
+  const conflictNote =
+    conflicts.length > 0
+      ? `> [!WARNING]\n> Kept the approved catalog entries for ${conflicts.map(slug => `\`${slug}\``).join(', ')} because they changed on the default branch after earlier pending edits. Re-propose those edits if still wanted.`
+      : ''
+
+  const inner = [conflictNote, overview, summary].filter(Boolean).join('\n\n')
   const section = `${start}\n${inner}\n${end}`
 
   const body =

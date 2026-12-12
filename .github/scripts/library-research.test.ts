@@ -416,6 +416,19 @@ test('three-way carry retains new approved categories and stops on overlapping m
       ),
     /resolution/,
   )
+
+  const conflicts: string[] = []
+
+  assert.deepEqual(
+    carryPending(
+      mergeProposal(baseline, proposal('human')),
+      baseline,
+      pending,
+      conflicts,
+    ),
+    mergeProposal(baseline, proposal('human')),
+  )
+  assert.deepEqual(conflicts, ['example'])
 })
 
 function github() {
